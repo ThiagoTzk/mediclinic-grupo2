@@ -1,12 +1,28 @@
 package br.edu.clinica.service;
 
+import br.edu.clinica.model.Consulta;
+import br.edu.clinica.model.Prescricao;
+import br.edu.clinica.service.relatorio.RelatorioConsulta;
+import br.edu.clinica.service.relatorio.RelatorioPrescricao;
+import br.edu.clinica.service.relatorio.RelatorioTemplate;
+
+import java.util.List;
+
 public class RelatorioService {
 
-    public void gerarRelatorioConsulta(){
-        // PADRÃO SUGERIDO: TEMPLATE METHOD
-        // Ideia: classe abstrata com o "esqueleto" gerar():
-        // cabecalho() -> corpo() -> rodape(), permitindo subclasses variarem o corpo.
-        // TODO alunos: criar RelatorioTemplate e subclasses (Consulta/Prescricao).
-        System.out.println("[Service] (Template) Gerando relatório de consulta...");
+    /** Gera e exibe qualquer relatório; o serviço não conhece o formato de cada um. */
+    public String emitir(RelatorioTemplate relatorio){
+        String texto = relatorio.gerar();
+        System.out.println("[Service] (Template) Relatório gerado:");
+        System.out.print(texto);
+        return texto;
+    }
+
+    public String gerarRelatorioConsulta(List<Consulta> consultas){
+        return emitir(new RelatorioConsulta(consultas));
+    }
+
+    public String gerarRelatorioPrescricao(List<Prescricao> prescricoes){
+        return emitir(new RelatorioPrescricao(prescricoes));
     }
 }

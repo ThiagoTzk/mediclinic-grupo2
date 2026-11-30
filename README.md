@@ -70,4 +70,22 @@ No sistema: bloco `== Observer — Eventos e Assinantes ==`. Testes: (preencher)
 
 ### Template Method (Rafael Alves)
 
-No sistema: bloco `== Template Method — Relatórios ==`. Testes: (preencher).
+
+**Responsável:** Rafael Alves
+
+**Problema:** `RelatorioService` era apenas um esboço; cada novo tipo de relatório (consulta, prescrição…) precisaria repetir a sequência cabeçalho → corpo → rodapé.
+
+**Solução:** `RelatorioTemplate` define o esqueleto em `gerar()` (final); `RelatorioConsulta` e `RelatorioPrescricao` implementam só o que varia.
+
+**Arquivos criados:** `src/br/edu/clinica/service/relatorio/{RelatorioTemplate,RelatorioConsulta,RelatorioPrescricao}.java`, `test/br/edu/clinica/service/relatorio/RelatorioTemplateTest.java`, `scripts/testar-template-method.sh`
+**Arquivos modificados:** `service/RelatorioService.java`, `controller/RelatorioController.java`
+
+**Como executar e verificar** (JDK 17+; sem dependências externas):
+
+    ./scripts/testar-template-method.sh
+
+No Windows sem Git Bash:
+
+    javac -encoding UTF-8 -d out -sourcepath src src\br\edu\clinica\main\ClinicaMain.java test\br\edu\clinica\service\relatorio\RelatorioTemplateTest.java
+    java -cp out br.edu.clinica.service.relatorio.RelatorioTemplateTest
+    java -cp out br.edu.clinica.main.ClinicaMain
