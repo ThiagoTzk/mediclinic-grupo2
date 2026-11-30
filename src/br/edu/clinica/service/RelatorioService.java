@@ -2,9 +2,9 @@ package br.edu.clinica.service;
 
 import br.edu.clinica.model.Consulta;
 import br.edu.clinica.model.Prescricao;
-import br.edu.clinica.service.relatorio.RelatorioConsulta;
-import br.edu.clinica.service.relatorio.RelatorioPrescricao;
-import br.edu.clinica.service.relatorio.RelatorioTemplate;
+import br.edu.clinica.service.template_method.RelatorioConsulta;
+import br.edu.clinica.service.template_method.RelatorioPrescricao;
+import br.edu.clinica.service.template_method.RelatorioTemplate;
 
 import java.util.List;
 

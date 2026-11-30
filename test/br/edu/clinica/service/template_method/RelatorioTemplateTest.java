@@ -1,4 +1,4 @@
-package br.edu.clinica.service.relatorio;
+package br.edu.clinica.service.template_method;
 
 import br.edu.clinica.model.Consulta;
 import br.edu.clinica.model.Medico;

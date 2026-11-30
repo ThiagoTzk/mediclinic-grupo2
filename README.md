@@ -77,7 +77,7 @@ No sistema: bloco `== Observer — Eventos e Assinantes ==`. Testes: (preencher)
 
 **Solução:** `RelatorioTemplate` define o esqueleto em `gerar()` (final); `RelatorioConsulta` e `RelatorioPrescricao` implementam só o que varia.
 
-**Arquivos criados:** `src/br/edu/clinica/service/relatorio/{RelatorioTemplate,RelatorioConsulta,RelatorioPrescricao}.java`, `test/br/edu/clinica/service/relatorio/RelatorioTemplateTest.java`, `scripts/testar-template-method.sh`
+**Arquivos criados:** `template_method`, `template_method`, `scripts/testar-template-method.sh`
 **Arquivos modificados:** `service/RelatorioService.java`, `controller/RelatorioController.java`
 
 **Como executar e verificar** (JDK 17+; sem dependências externas):
@@ -87,5 +87,5 @@ No sistema: bloco `== Observer — Eventos e Assinantes ==`. Testes: (preencher)
 No Windows sem Git Bash:
 
     javac -encoding UTF-8 -d out -sourcepath src src\br\edu\clinica\main\ClinicaMain.java test\br\edu\clinica\service\relatorio\RelatorioTemplateTest.java
-    java -cp out br.edu.clinica.service.relatorio.RelatorioTemplateTest
+    java -cp out br.edu.clinica.service.template_method.RelatorioTemplateTest
     java -cp out br.edu.clinica.main.ClinicaMain

@@ -1,4 +1,4 @@
-package br.edu.clinica.service.relatorio;
+package br.edu.clinica.service.template_method;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
