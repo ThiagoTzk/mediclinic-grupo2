@@ -13,7 +13,7 @@ Padrões sorteados: Memento, Observer, Strategy e Template Method.
 | Thiago José Camêlo Nunes | Strategy | Memento | [Strategy - Thiago - analisa Memento](<entregas/Strategy - Thiago - analisa Memento/>) |
 | Rodrigo Abreu | Memento | Strategy | (criar) |
 | Waldemar Lins | Observer | (preencher) | (criar) |
-| Rafael Alves | Template Method | (preencher) | (criar) |
+| Rafael Alves | Template Method | Observer | [Template Method - Rafael - analisa Observer](<entregas/Template Method - Rafael - analisa Observer/>) |
 
 ## Organização do repositório
 
@@ -70,22 +70,12 @@ No sistema: bloco `== Observer — Eventos e Assinantes ==`. Testes: (preencher)
 
 ### Template Method (Rafael Alves)
 
+No sistema: bloco `== Template Method — Relatórios ==`. Testes:
 
-**Responsável:** Rafael Alves
+```bash
+javac -encoding UTF-8 -d out -sourcepath src test/br/edu/clinica/service/template_method/RelatorioTemplateTest.java
+java -cp out br.edu.clinica.service.template_method.RelatorioTemplateTest
+```
 
-**Problema:** `RelatorioService` era apenas um esboço; cada novo tipo de relatório (consulta, prescrição…) precisaria repetir a sequência cabeçalho → corpo → rodapé.
-
-**Solução:** `RelatorioTemplate` define o esqueleto em `gerar()` (final); `RelatorioConsulta` e `RelatorioPrescricao` implementam só o que varia.
-
-**Arquivos criados:** `template_method`, `template_method`, `scripts/testar-template-method.sh`
-**Arquivos modificados:** `service/RelatorioService.java`, `controller/RelatorioController.java`
-
-**Como executar e verificar** (JDK 17+; sem dependências externas):
-
-    ./scripts/testar-template-method.sh
-
-No Windows sem Git Bash:
-
-    javac -encoding UTF-8 -d out -sourcepath src src\br\edu\clinica\main\ClinicaMain.java test\br\edu\clinica\service\relatorio\RelatorioTemplateTest.java
-    java -cp out br.edu.clinica.service.template_method.RelatorioTemplateTest
-    java -cp out br.edu.clinica.main.ClinicaMain
+Saída esperada: `6/6 testes passaram.` Detalhes na
+[pasta do Template Method](<entregas/Template Method - Rafael - analisa Observer/README.md>).
