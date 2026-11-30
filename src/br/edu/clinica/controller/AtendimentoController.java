@@ -2,6 +2,9 @@ package br.edu.clinica.controller;
 
 import br.edu.clinica.model.*;
 import br.edu.clinica.service.*;
+import br.edu.clinica.service.estrategia.AtendimentoEmergencia;
+import br.edu.clinica.service.estrategia.AtendimentoPresencial;
+import br.edu.clinica.service.estrategia.AtendimentoTelemedicina;
 import br.edu.clinica.view.ConsoleView;
 
 import java.time.LocalDateTime;
@@ -64,9 +67,14 @@ public class AtendimentoController {
     public void atendimentoComEstrategia(){
         view.titulo("Strategy — Modos de Atendimento");
         var p = new Paciente("Igor","555");
-        estrategiaService.atenderPresencial(p);
-        estrategiaService.atenderTelemedicina(p);
-        estrategiaService.atenderEmergencia(p);
+        // Mesmo serviço (contexto), estratégia trocada em tempo de
+        // execução conforme a situação do paciente.
+        estrategiaService.definirEstrategia(new AtendimentoPresencial());
+        estrategiaService.atender(p);
+        estrategiaService.definirEstrategia(new AtendimentoTelemedicina());
+        estrategiaService.atender(p);
+        estrategiaService.definirEstrategia(new AtendimentoEmergencia());
+        estrategiaService.atender(p);
         view.linha();
     }
 }

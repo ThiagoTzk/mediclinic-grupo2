@@ -1,0 +1,3 @@
+# Classes compiladas (javac -d out / IntelliJ)
+out/
+*.class
