@@ -12,7 +12,7 @@ Padrões sorteados: Memento, Observer, Strategy e Template Method.
 |---|---|---|---|
 | Thiago José Camêlo Nunes | Strategy | Memento | [Strategy - Thiago - analisa Memento](<entregas/Strategy - Thiago - analisa Memento/>) |
 | Rodrigo Abreu | Memento | Strategy | [Memento - Rodrigo Abreu](<entregas/Memento - Rodrigo Abreu/>) |
-| Waldemar Lins | Observer | (preencher) | (criar) |
+| Waldemar Lins | Observer | Template Method | [Observer - Waldemar - analisa Template Method](<entregas/Observer - Waldemar - analisa Template Method/>) |
 | Rafael Alves | Template Method | Observer | [Template Method - Rafael - analisa Observer](<entregas/Template Method - Rafael - analisa Observer/>) |
 
 ## Organização do repositório
@@ -74,7 +74,15 @@ Saída esperada: `7 aprovado(s), 0 reprovado(s)`. Detalhes na
 
 ### Observer (Waldemar Lins)
 
-No sistema: bloco `== Observer — Eventos e Assinantes ==`. Testes: (preencher).
+No sistema: bloco `== Observer — Eventos e Assinantes ==`. Testes:
+
+```bash
+javac -encoding UTF-8 -d out -sourcepath src test/br/edu/clinica/observer/ObservadorConsultaTest.java
+java -cp out br.edu.clinica.observer.ObservadorConsultaTest
+```
+
+Saída esperada: `OK: 4 testes do Observer passaram`. Detalhes na
+[pasta do Observer](<entregas/Observer - Waldemar - analisa Template Method/README.md>).
 
 ### Template Method (Rafael Alves)
 

@@ -1,8 +1,17 @@
 package br.edu.clinica.controller;
 
+import br.edu.clinica.model.Consulta;
+import br.edu.clinica.model.Medico;
+import br.edu.clinica.model.Paciente;
+import br.edu.clinica.observer.EnfermagemObservador;
+import br.edu.clinica.observer.FarmaciaObservador;
+import br.edu.clinica.observer.RecepcaoObservador;
 import br.edu.clinica.service.ComunicacaoService;
+import br.edu.clinica.service.EstadoConsultaService;
 import br.edu.clinica.service.NotificacaoService;
 import br.edu.clinica.view.ConsoleView;
+
+import java.time.LocalDateTime;
 
 public class NotificacaoController {
     private final ConsoleView view = new ConsoleView();
@@ -18,10 +27,19 @@ public class NotificacaoController {
 
     public void dispararNotificacoes(){
         view.titulo("Observer — Eventos e Assinantes");
-        // placeholder: usando Runnable até os alunos criarem Observer de verdade
-        notificacaoService.adicionarObservador(() -> System.out.println("[Observer] Enfermagem avisada"));
-        notificacaoService.adicionarObservador(() -> System.out.println("[Observer] Farmácia avisada"));
-        notificacaoService.notificarMudanca("Consulta entrou em EM_ATENDIMENTO");
+        notificacaoService.adicionarObservador(new EnfermagemObservador());
+        notificacaoService.adicionarObservador(new FarmaciaObservador());
+        notificacaoService.adicionarObservador(new RecepcaoObservador());
+
+        var estadoService = new EstadoConsultaService(notificacaoService);
+        var consulta = new Consulta(new Paciente("Fábio", "666"), new Medico("Ana", "CRM-9", "Clínico"),
+                LocalDateTime.now().plusHours(2));
+        estadoService.avancar(consulta);   // AGENDADA -> EM_ATENDIMENTO (Enfermagem)
+        estadoService.avancar(consulta);   // EM_ATENDIMENTO -> CONCLUIDA (Farmácia)
+
+        var cancelada = new Consulta(new Paciente("Gabriela", "777"), new Medico("Ana", "CRM-9", "Clínico"),
+                LocalDateTime.now().plusHours(4));
+        estadoService.cancelar(cancelada); // AGENDADA -> CANCELADA (Recepção)
         view.linha();
     }
 }

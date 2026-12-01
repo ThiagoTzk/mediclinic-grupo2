@@ -1,21 +1,34 @@
 package br.edu.clinica.service;
 
+import br.edu.clinica.observer.EventoConsulta;
+import br.edu.clinica.observer.ObservadorConsulta;
+
 import java.util.ArrayList;
 import java.util.List;
 
+/** Observer (Subject): mantém os assinantes e os notifica a cada mudança de estado. */
 public class NotificacaoService {
-    private final List<Runnable> observadores = new ArrayList<>();
+    private final List<ObservadorConsulta> observadores = new ArrayList<>();
 
-    public void adicionarObservador(Runnable obs){
-        // PADRÃO SUGERIDO: OBSERVER
-        // Ideia: trocar Runnable por interface Observer {update(evento)}
-        // e notificar todos quando um evento ocorrer (estado da consulta mudou etc.).
-        // TODO alunos: criar Subject/Observer específicos.
-        observadores.add(obs);
+    public void adicionarObservador(ObservadorConsulta obs){
+        if (obs != null && !observadores.contains(obs)) {
+            observadores.add(obs);
+        }
     }
 
-    public void notificarMudanca(String evento){
-        System.out.println("[Service] Notificando: " + evento);
-        observadores.forEach(Runnable::run); // placeholder simplificado
+    public void removerObservador(ObservadorConsulta obs){
+        observadores.remove(obs);
+    }
+
+    public int getQuantidadeObservadores(){
+        return observadores.size();
+    }
+
+    public void notificarMudanca(EventoConsulta evento){
+        System.out.println("[Service] Notificando: " + evento.estadoAnterior() + " -> " + evento.estadoNovo());
+        // Cópia da lista: um observador pode se remover durante a notificação sem gerar ConcurrentModificationException.
+        for (ObservadorConsulta obs : List.copyOf(observadores)) {
+            obs.atualizar(evento);
+        }
     }
 }
