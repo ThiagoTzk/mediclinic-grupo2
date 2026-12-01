@@ -92,5 +92,5 @@ Saída esperada: `6/6 testes passaram.` Os testes cobrem a ordem dos passos, o u
 
 ## Relatório
 
-O relatório individual (Template Method + análise do Observer) será colocado nesta
-pasta quando a análise estiver completa.
+O relatório individual (Template Method + análise do Observer) está nesta pasta:
+[Relatorio_AV3_Template_Method_Rafael.pdf](Relatorio_AV3_Template_Method_Rafael.pdf).
