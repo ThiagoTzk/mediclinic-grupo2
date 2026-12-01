@@ -11,7 +11,7 @@ Padrões sorteados: Memento, Observer, Strategy e Template Method.
 | Integrante | Padrão implementado | Padrão analisado | Pasta |
 |---|---|---|---|
 | Thiago José Camêlo Nunes | Strategy | Memento | [Strategy - Thiago - analisa Memento](<entregas/Strategy - Thiago - analisa Memento/>) |
-| Rodrigo Abreu | Memento | Strategy | (criar) |
+| Rodrigo Abreu | Memento | Strategy | [Memento - Rodrigo Abreu](<entregas/Memento - Rodrigo Abreu/>) |
 | Waldemar Lins | Observer | (preencher) | (criar) |
 | Rafael Alves | Template Method | Observer | [Template Method - Rafael - analisa Observer](<entregas/Template Method - Rafael - analisa Observer/>) |
 
@@ -62,7 +62,15 @@ Saída esperada: `7 aprovado(s), 0 reprovado(s)`. Detalhes na
 
 ### Memento (Rodrigo Abreu)
 
-No sistema: bloco `== Memento — Histórico / Desfazer ==`. Testes: (preencher).
+No sistema: bloco `== Memento — Histórico / Desfazer ==`. Testes:
+
+```bash
+javac -encoding UTF-8 -d out -sourcepath src test/br/edu/clinica/service/memento/MementoProntuarioTest.java
+java -cp out br.edu.clinica.service.memento.MementoProntuarioTest
+```
+
+Saída esperada: `7 aprovado(s), 0 reprovado(s)`. Detalhes na
+[pasta do Memento](<entregas/Memento - Rodrigo Abreu/README.md>).
 
 ### Observer (Waldemar Lins)
 

@@ -50,7 +50,7 @@ public class AtendimentoController {
         view.titulo("Memento — Histórico / Desfazer");
         prontuarioService.escrever("Entrada 1: sinais vitais estáveis");
         prontuarioService.escrever("Entrada 2: prescrição adicionada");
-        prontuarioService.desfazer(); // restaura Entrada 1 (placeholder)
+        prontuarioService.desfazer();
         view.linha();
     }
 
