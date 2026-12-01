@@ -86,5 +86,5 @@ aparece na saída. Se algum falhar, o programa mostra `[FALHA]` e termina com c�
 
 ## Relatório
 
-O relatório individual (Strategy + análise do Memento) será colocado nesta pasta quando a
-análise do Memento estiver completa.
+Relatório técnico individual, com a Parte 2 (Strategy) e a Parte 3 (análise do Memento de
+Rodrigo Abreu): [Relatorio_AV3_Strategy_Thiago.pdf](Relatorio_AV3_Strategy_Thiago.pdf).
